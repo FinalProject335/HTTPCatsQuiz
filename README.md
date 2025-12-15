@@ -4,10 +4,10 @@
 Angelina Verma (arverma)
 
 **App Description:**  
-Brief description of what your app does.
+An HTTP status code multiple choice quiz incorporating cat images and facts. Leaderboard ranks users after completion based on score.
 
 **YouTube Video Link:**  
-https://www.youtube.com/YourVideoLink
+https://youtu.be/igW9818JdCY
 
 **APIs:**  
 - HTTP Cats (https://http.cat/)  
@@ -17,4 +17,4 @@ https://www.youtube.com/YourVideoLink
 arverma@terpmail.umd.edu
 
 **Deployed App Link:**  
-https://your-deployed-app-link.com
+https://httpcatsquiz.onrender.com
