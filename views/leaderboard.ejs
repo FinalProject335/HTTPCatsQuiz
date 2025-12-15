@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>Leaderboard</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+  <nav>
+    <ul>
+      <li><a href="/">Home</a></li>
+      <li><a href="/leaderboard">Leader Board</a></li>
+    </ul>
+  </nav>
+  <h1>Leaderboard</h1>
+
+  <div class="leaderboard-wrapper">
+    <table class="leaderboard-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>User</th>
+          <th>Score</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% results.forEach((r, index)=> { %>
+          <tr class="<%- index < 3 ? 'top' + (index+1) : '' %>">
+            <td>
+              <%- index + 1 %>
+            </td>
+            <td>
+              <%- r.name %>
+            </td>
+            <td>
+              <%- r.score %>
+            </td>
+          </tr>
+          <% }) %>
+      </tbody>
+    </table>
+  </div>
+
+</body>
+
+</html>

@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>Quiz</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+  <nav>
+    <ul>
+      <li><a href="/">Home</a></li>
+      <li><a href="/leaderboard">Leader Board</a></li>
+    </ul>
+  </nav>
+  <h1>Quiz</h1>
+  <p>Welcome, <span id="username">
+      <%- username %>
+    </span>!</p>
+  <div id="score-display">
+    Score: <span id="score-value">0</span> / <span id="total-value">5</span>
+  </div>
+  <div id="quiz-container">
+    <h3 id="question-text"></h3>
+
+    <form id="quiz-form" method="POST" action="/submit">
+      <input type="hidden" name="name" value="<%- username %>">
+      <input type="hidden" name="score" id="scoreInput" value="0">
+      <div class="container">
+        <div id="choices-container" class="center-div"></div>
+      </div>
+      <br>
+      <div><img id="cat" /></div>
+      <span id="result_value"></span>
+      <div> <button type="submit" id="next-button" style="display:none;">Next</button></div>
+    </form>
+  </div>
+
+  <script>
+    const questions = [
+      { code: 100, text: "Continue" },
+      { code: 101, text: "Switching Protocols" },
+      { code: 102, text: "Processing" },
+      { code: 103, text: "Early Hints" },
+
+      { code: 200, text: "OK" },
+      { code: 201, text: "Created" },
+      { code: 202, text: "Accepted" },
+      { code: 203, text: "Non-Authoritative Information" },
+      { code: 204, text: "No Content" },
+      { code: 205, text: "Reset Content" },
+      { code: 206, text: "Partial Content" },
+      { code: 207, text: "Multi-Status" },
+      { code: 208, text: "Already Reported" },
+      { code: 214, text: "Transformation Applied" },
+      { code: 226, text: "IM Used" },
+
+      { code: 300, text: "Multiple Choices" },
+      { code: 301, text: "Moved Permanently" },
+      { code: 302, text: "Found" },
+      { code: 303, text: "See Other" },
+      { code: 304, text: "Not Modified" },
+      { code: 305, text: "Use Proxy" },
+      { code: 307, text: "Temporary Redirect" },
+      { code: 308, text: "Permanent Redirect" },
+
+      { code: 400, text: "Bad Request" },
+      { code: 401, text: "Unauthorized" },
+      { code: 402, text: "Payment Required" },
+      { code: 403, text: "Forbidden" },
+      { code: 404, text: "Not Found" },
+      { code: 405, text: "Method Not Allowed" },
+      { code: 406, text: "Not Acceptable" },
+      { code: 407, text: "Proxy Authentication Required" },
+      { code: 408, text: "Request Timeout" },
+      { code: 409, text: "Conflict" },
+      { code: 410, text: "Gone" },
+      { code: 411, text: "Length Required" },
+      { code: 412, text: "Precondition Failed" },
+      { code: 413, text: "Payload Too Large" },
+      { code: 414, text: "Request-URI Too Long" },
+      { code: 415, text: "Unsupported Media Type" },
+      { code: 416, text: "Request Range Not Satisfiable" },
+      { code: 417, text: "Expectation Failed" },
+      { code: 418, text: "I'm a teapot" },
+      { code: 419, text: "Page Expired" },
+      { code: 420, text: "Enhance Your Calm" },
+      { code: 421, text: "Misdirected Request" },
+      { code: 422, text: "Unprocessable Entity" },
+      { code: 423, text: "Locked" },
+      { code: 424, text: "Failed Dependency" },
+      { code: 425, text: "Too Early" },
+      { code: 426, text: "Upgrade Required" },
+      { code: 428, text: "Precondition Required" },
+      { code: 429, text: "Too Many Requests" },
+      { code: 431, text: "Request Header Fields Too Large" },
+      { code: 444, text: "No Response" },
+      { code: 450, text: "Blocked by Windows Parental Controls" },
+      { code: 451, text: "Unavailable For Legal Reasons" },
+      { code: 495, text: "SSL Certificate Error" },
+      { code: 496, text: "SSL Certificate Required" },
+      { code: 497, text: "HTTP Request Sent to HTTPS Port" },
+      { code: 498, text: "Token expired/invalid" },
+      { code: 499, text: "Client Closed Request" },
+
+      { code: 500, text: "Internal Server Error" },
+      { code: 501, text: "Not Implemented" },
+      { code: 502, text: "Bad Gateway" },
+      { code: 503, text: "Service Unavailable" },
+      { code: 504, text: "Gateway Timeout" },
+      { code: 506, text: "Variant Also Negotiates" },
+      { code: 507, text: "Insufficient Storage" },
+      { code: 508, text: "Loop Detected" },
+      { code: 509, text: "Bandwidth Limit Exceeded" },
+      { code: 510, text: "Not Extended" },
+      { code: 511, text: "Network Authentication Required" },
+      { code: 521, text: "Web Server Is Down" },
+      { code: 522, text: "Connection Timed Out" },
+      { code: 523, text: "Origin Is Unreachable" },
+      { code: 525, text: "SSL Handshake Failed" },
+      { code: 530, text: "Site Frozen" },
+      { code: 599, text: "Network Connect Timeout Error" }
+    ];
+
+    let current = 0;
+    let score = 0;
+    const quiz = shuffle([...questions]).slice(0, 5);
+
+    function shuffle(array) {
+      return array.sort(() => Math.random() - 0.5);
+    }
+
+    function loadQuestion() {
+      if (current >= quiz.length) {
+        document.getElementById('scoreInput').value = score;
+        return;
+      }
+
+      const q = quiz[current];
+      const questionText = document.getElementById('question-text');
+      const choicesContainer = document.getElementById('choices-container');
+      const nextButton = document.getElementById('next-button');
+
+      choicesContainer.innerHTML = '';
+      nextButton.style.display = 'none';
+      document.getElementById("cat").src = "";
+      document.getElementById('result_value').textContent = "";
+
+      questionText.textContent = `What does HTTP ${q.code} mean?`;
+
+      const choices = shuffle([
+        q.text,
+        ...shuffle(questions.filter(x => x.text !== q.text)).slice(0, 3).map(x => x.text)
+      ]);
+
+      choicesContainer.innerHTML = '';
+
+      choices.forEach((choice, index) => {
+        const div = document.createElement('div');
+        div.className = 'choice';
+
+        const input = document.createElement('input');
+        input.type = 'radio';
+        input.name = 'answer';
+        input.id = 'choice' + index;
+        input.value = choice;
+        input.required = true;
+
+        const label = document.createElement('label');
+        label.htmlFor = 'choice' + index;
+        label.textContent = choice;
+
+        div.appendChild(input);
+        div.appendChild(label);
+        choicesContainer.appendChild(div);
+
+        input.addEventListener('change', () => {
+          const allChoices = document.querySelectorAll('.choice');
+          const allRadios = document.querySelectorAll('input[name="answer"]');
+
+          allChoices.forEach(d => d.style.backgroundColor = '');
+
+          if (input.value === q.text) {
+            div.style.backgroundColor = '#006400';
+            score++;
+            document.getElementById('score-value').textContent = score;
+            document.getElementById('result_value').textContent = "Your answer is CORRECT.";
+          } else {
+            div.style.backgroundColor = '#FF0000';
+            document.getElementById('result_value').textContent = "Your answer is WRONG.";
+          }
+
+          allRadios.forEach(radio => {
+            radio.disabled = true;
+          });
+
+          document.getElementById("cat").src =
+            `https://http.cat/${quiz[current].code}`;
+
+          nextButton.style.display = 'inline-block';
+        });
+      });
+    }
+
+    const form = document.getElementById('quiz-form');
+
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+
+      if (current < quiz.length - 1) {
+        current++;
+        loadQuestion();
+      } else {
+        document.getElementById('scoreInput').value = score;
+        form.submit();
+      }
+    });
+
+    loadQuestion();
+  </script>
+
+</body>
+
+</html>

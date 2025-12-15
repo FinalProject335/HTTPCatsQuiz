@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>Enter Username</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+  <nav>
+    <ul>
+      <li><a href="/">Home</a></li>
+      <li><a href="/leaderboard">Leader Board</a></li>
+    </ul>
+  </nav>
+  <h2>Enter your username to start the quiz</h2>
+
+  <% if (error) { %>
+    <div class="error">
+      <%- error %>
+    </div>
+    <% } %>
+
+      <form method="POST" action="/username">
+        <input type="text" name="username" required autofocus />
+        <br><br>
+        <button type="submit">Start Quiz</button>
+      </form>
+
+</body>
+
+</html>

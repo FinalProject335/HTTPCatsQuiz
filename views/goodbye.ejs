@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>Goodbye</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+
+<body onload="loadFact()"></body>
+<nav>
+  <ul>
+    <li><a href="/">Home</a></li>
+    <li><a href="/leaderboard">Leader Board</a></li>
+  </ul>
+</nav>
+<h2>Thank you for taking the Quiz&nbsp;<%- user %>!</h2>
+
+<h2>Your score is &nbsp;<%- score %>/5</h2>
+<h1>Here is an interesting Cat Fact 🐱 for you:</h1>
+
+<p id="cat-fact"></p>
+
+<script>
+  async function loadFact() {
+    try {
+      const response = await fetch("https://catfact.ninja/fact");
+      const data = await response.json();
+
+      document.getElementById("cat-fact").innerText = data.fact;
+    } catch (error) {
+      document.getElementById("cat-fact").innerText =
+        "Failed to load cat fact 😿";
+    }
+  }
+
+</script>
+
+</body>
+
+</html>
