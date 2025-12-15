@@ -11,7 +11,7 @@ https://youtu.be/igW9818JdCY
 
 **APIs:**  
 - HTTP Cats (https://http.cat/)  
-- Cat Fact API (https://catfact.ninja/fact)
+- Cat Fact API (https://catfact.ninja)
 
 **Contact Email:**  
 arverma@terpmail.umd.edu
